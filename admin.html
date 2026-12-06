@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+
+  <link rel="stylesheet" href="src/css/admin.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+    integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg=="
+    crossorigin="anonymous" referrerpolicy="no-referrer">
+</head>
+
+<body>
+
+  <header id="main-header">
+    <div class="display-header">
+      <div class="display-icon"><i class="fa-solid fa-users"></i></div>
+      <div>
+        <h1>Queue System</h1>
+        <p>Real-Time Queue Status</p>
+      </div>
+    </div>
+
+    <div class="view-display-monitor">
+      <a href="display.html" target="_blank"><button type="submit">VIEW DISPLAY MONITOR</button></a>
+    </div>
+  </header>
+  <main id="main-admin">
+
+
+
+
+    <section class="admin-container">
+
+      <div id="container-left">
+        <div class="container-menu">
+          <button id="btn-counter">
+            <i class="fa-solid fa-home" id="left-icon"></i>
+            <label>Counter</label>
+          </button>
+          <button id="btn-record">
+            <i class="fa-solid fa-clock" id="left-icon"></i>
+            <label>Records</label>
+          </button>
+        </div>
+        <button id="logout-btn">
+          <i class="fa-solid fa-sign-out"></i>
+          Logout
+        </button>
+      </div>
+
+      <div id="container-right">
+      
+        <div class="container-counter">
+          <select id="counterSelect">
+          <option value="">Select Counter</option>
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+        </select>
+          <div class="cs-service-counter">
+            <h3>Current Ticket</h3>
+            <div class="cs-counter">
+              <div class="admin-cs-service">
+                <h1>---</h1>
+              </div>
+              <div class="admin-counter">
+                <p>Counter</p>
+                <h1>---</h1>
+              </div>
+            </div>
+          </div>
+          <div class="next-update-cancel">
+            <button id="call-next">
+              Call Next
+              <p>Get the next ticket in Queue</p>
+            </button>
+            <div class="update-cancel">
+              <button id="update-status"><i class="fa-solid fa-rotate"></i>
+                Complete Ticket
+                <p>Mark current ticket as completed</p>
+              </button>
+              <button id="cancel-ticket"><i class="fa-solid fa-xmark"></i>
+                Cancel Ticket
+                <p>Remove from queue</p>
+              </button>
+            </div>
+          </div>
+          <div class="next-queue">
+            <h3>Next in Queue</h3>
+            <div class="next-queue">---</div>
+          </div>
+        </div>
+
+        <div class="container-record">
+          <div class="record-header">
+            <h3>Queue Records</h3>
+            <p>View the queue records for today</p>
+          </div>
+          <div class="record-table">
+            <table>
+              <thead>
+                <tr>
+                  <th>Time</th>
+                  <th>Queue Number</th>
+                  <th>Service</th>
+                  <th>Status</th>
+                  <th>Counter</th>
+                </tr>
+              </thead>
+              <tbody id="recordTableBody">
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+</body>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="src/js/common.js"></script>
+<script src="src/js/admin.js"></script>
+
+</html>

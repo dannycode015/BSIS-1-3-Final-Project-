@@ -1,0 +1,397 @@
+* {
+  padding: 0;
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  box-sizing: border-box;
+}
+
+body {
+  color: white;
+  background-color: #091540;
+}
+
+#main-admin {
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  margin: 10px;
+  min-height: 100%;
+  margin-top: 0;
+}
+
+#main-header {
+  padding-left: 10px;
+  padding-top: 10px;
+  width: 100%;
+  padding-bottom: 10px;
+  justify-content: space-between;
+  display: flex;
+}
+
+.display-header {
+  display: flex;
+  flex-direction: row;
+  gap: 5px;
+}
+
+.view-display-monitor {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 10px;
+}
+
+.view-display-monitor button {
+  color: white;
+  font-weight: 600;
+  letter-spacing: 1px;
+  font-size: 15px;
+  border: none;
+  background-color: #1b2cc1;
+  padding: 10px;
+  border-radius: 10px;
+}
+
+.view-display-monitor button:hover {
+  background-color: #1120a8;
+  cursor: pointer;
+}
+
+.display-icon {
+  display: flex;
+  align-items: center;
+  font-size: 35px;
+  color: #4f60f7;
+}
+
+.display-header h1 {
+  font-size: 20px;
+}
+
+.display-header p {
+  font-size: 10px;
+  color: #abd2fa;
+}
+
+.admin-container {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  height: 100%;
+
+}
+
+#container-left {
+  flex: 0.3;
+  display: flex;
+  flex-direction: column;
+}
+
+.container-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-bottom: 520px;
+  margin-top: 20px;
+  font-weight: 600;
+}
+
+.container-menu button {
+  text-decoration: none;
+  color: white;
+  display: flex;
+  align-items: center;
+  letter-spacing: 1px;
+  font-size: 20px;
+  background-color: #091540;
+  padding: 10px;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+.container-menu button:hover {
+  background-color: #1b2cc1;
+  cursor: pointer;
+}
+
+#logout-btn {
+  display: flex;
+  background-color: #091540;
+  color: white;
+  border: none;
+  margin-bottom: 0;
+  align-items: center;
+  padding: 5px;
+  letter-spacing: 1px;
+  font-weight: 600;
+  font-size: 15px;
+  border-radius: 10px;
+}
+
+#logout-btn:hover {
+  background-color: #1b2cc1;
+  cursor: pointer;
+}
+
+
+#logout-btn i {
+  margin: 10px;
+  font-size: 20px;
+}
+
+#left-icon {
+  margin-right: 5px;
+}
+
+#container-right {
+  flex: 1.7;
+  max-height: 100vh;
+}
+
+.container-counter, .container-record {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  min-height: 500px;
+  gap: 15px;
+  padding: 0;
+  margin: 10px;
+}
+
+.cs-service-counter {
+  width: 100%;
+  height: 100%;
+  flex-direction: row;
+  background-color: #0d1e5a;
+  border-radius: 10px;
+}
+
+.cs-service-counter h3 {
+  margin: 20px;
+
+}
+
+.cs-counter {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: row;
+  height: 150px;
+  margin: 10px;
+  border-radius: 10px;
+  gap: 10px;
+  margin: 15px 50px;
+}
+
+.admin-cs-service {
+  flex: 1.2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  height: 100%;
+  background-color: #1b2cc1;
+  border-radius: 10px;
+  font-size: 1em;
+}
+
+.admin-counter {
+  flex: 0.8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  background-color: #11266e;
+  border-radius: 10px;
+}
+
+.next-update-cancel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 100%;
+  min-height: 200px;
+  background-color: #0d1e5a;
+  border-radius: 10px;
+  padding: 1rem;
+}
+
+#call-next {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  background-color: #1b2cc1;
+  border-radius: 10px;
+  padding: 10px;
+  width: 100%;
+  margin: 10px;
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+  border: none;
+  color: white;
+  font-size: 30px;
+  font-weight: 600;
+}
+
+#call-next p {
+  font-size: 13px;
+  color: aqua;
+  letter-spacing: 1px;
+}
+
+#call-next:hover {
+  background-color: #1120a8;
+  cursor: pointer;
+}
+
+
+.update-cancel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: row;
+  gap: 30px;
+  background-color: #0d1e5a;
+  width: 100%;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.update-cancel>div {
+  flex: 1;
+  width: 100%;
+}
+
+#update-status {
+  background-color: #1b2cc1;
+  border: none;
+  color: white;
+  padding: 2rem;
+  border-radius: 10px;
+  font-size: 30px;
+  font-weight: 600;
+  width: 100%;
+}
+
+#update-status:hover {
+  background-color: #1120a8;
+}
+
+.update-cancel p {
+  color: aqua;
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+.update-cancel i {
+  font-size: 30px;
+  margin: 10px;
+}
+
+#cancel-ticket {
+  background-color: #1b2cc1;
+  border: none;
+  color: white;
+  padding: 2rem;
+  border-radius: 10px;
+  font-size: 30px;
+  font-weight: 600;
+  width: 100%;
+}
+
+#cancel-ticket:hover {
+  background-color:#1120a8 ;
+}
+
+
+
+.next-queue {
+  background-color: #0d1e5a;
+  margin: 10px;
+  padding: 10px;
+  width: 100%;
+  height: 100%;
+}
+
+.record-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  height: 100%;
+  background-color: #0d1e5a;
+  border-radius: 10px;
+  padding: 1rem;
+}
+
+.record-header h3 {
+  font-size: 1.5em;
+  font-weight: 600;
+}
+
+.record-header p {
+  font-size: 1em;
+  color: aqua;
+  letter-spacing: 1px;
+}
+
+.record-table {
+  width: 100%;
+  max-height: 100vh;
+  overflow-y: auto;
+  background-color: #0d1e5a;
+  border-radius: 10px;
+  padding: 0 1rem 1rem 1rem;
+}
+
+.record-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.record-table th, .record-table td {
+  padding: 10px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+}
+
+.record-table th {
+  position: sticky;
+  top: 0;
+  background-color: #1b2cc1;
+  color: white;
+  z-index: 10;
+}
+
+.record-table tr:hover {
+  background-color: #1120a8;
+}
+
+.record-table td {
+  color: white;
+}
+
+#counterSelect {
+  display: block;
+  width: 220px;
+  margin-left: auto;
+  margin-right: 0;
+  margin-bottom: 15px;
+  padding: 10px;
+  border-radius: 5px;
+  border: none;
+  background-color: #1b2cc1;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}

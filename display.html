@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monitoring Queue Display</title>
+
+  <link rel="stylesheet" href="src/css/display.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+    integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg=="
+    crossorigin="anonymous" referrerpolicy="no-referrer">
+</head>
+
+<body>
+  <header id="main-header">
+    <div class="display-header">
+      <div class="display-icon"><i class="fa-solid fa-users"></i></div>
+      <div>
+        <h1>Queue System</h1>
+        <p>Real-Time Queue Status</p>
+      </div>
+    </div>
+    <div class="datetime-container">
+      <div id="liveDate">---</div>
+      <div id="liveTime">---</div>
+    </div>
+  </header>
+
+  <main id="main-display">
+
+    <section class="display-box">
+      <div class="display-serving">
+        <h1 id="display-queueNum">---</h1>
+        <p>Now Serving...</p>
+      </div>
+      <div class="display-counter">
+        <h6>Counter</h6>
+        <h1>---</h1>
+      </div>
+    </section>
+
+    <section class="next-waiting">
+      <div class="display-next">
+        <h2 class="next-up">Next Up...</h2>
+        <div class="next">---</div>
+        <div class="next">---</div>
+        <div class="next">---</div>
+      </div>
+
+      <div class="display-waiting">
+        <h2 class="waiting-list">Waiting List...</h2>
+        <div class="waiting">---</div>
+        <div class="waiting">---</div>
+        <div class="waiting">---</div>
+        <div class="waiting">---</div>
+        <div class="waiting">---</div>
+      </div>
+    </section>
+    <a href="admin.html">
+      <button type="button" id="close-btn">CLOSE</button>
+    </a>
+  </main>
+
+
+</body>
+<script src="https://code.jquery.com/jquery-4.0.0.slim.min.js"
+  integrity="sha256-8DGpv13HIm+5iDNWw1XqxgFB4mj+yOKFNb+tHBZOowc=" crossorigin="anonymous"></script>
+<script language="javascript" type="text/javascript" src="src/js/display.js"></script>
+
+</html>
