@@ -247,3 +247,15 @@ button i {
     width: 100%;
   }
 }
+
+.admin-login {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.admin-login a {
+  color: #00b4d8;
+  text-decoration: none;
+  font-weight: bold;
+}
