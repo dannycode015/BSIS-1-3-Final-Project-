@@ -56,7 +56,8 @@ $(document).ready(function () {
     });
 
     $(".display-waiting .waiting").each(function (index) {
-      $(this).text(waitingList[index] ? waitingList[index].queueNumber : "---");
+      let nextIndex = index + 3;
+      $(this).text(waitingList[nextIndex] ? waitingList[nextIndex].queueNumber : "---");
     });
   }
 
