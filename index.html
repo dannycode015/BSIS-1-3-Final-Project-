@@ -13,23 +13,23 @@
 </head>
 
 <body>
-  
+
 
   <main id="userPage">
 
     <header id="main-header">
-    <div class="display-header">
-      <div class="display-icon"><i class="fa-solid fa-users"></i></div>
-      <div>
-        <h1>Queue System</h1>
-        <p>Real-Time Queue Status</p>
+      <div class="display-header">
+        <div class="display-icon"><i class="fa-solid fa-users"></i></div>
+        <div>
+          <h1>Queue System</h1>
+          <p>Real-Time Queue Status</p>
+        </div>
       </div>
-    </div>
-    <div class="datetime-container">
-      <div id="liveDate">---</div>
-      <div id="liveTime">---</div>
-    </div>
-  </header>
+      <div class="datetime-container">
+        <div id="liveDate">---</div>
+        <div id="liveTime">---</div>
+      </div>
+    </header>
 
     <section id="container">
       <div class="serviceHeading">
@@ -63,26 +63,33 @@
     </section>
   </main>
 
-<main id="queuePage">
+  <main id="queuePage">
 
-  <section id="queueDisplay">
-    <div class="queue-number">
-      <p>Your queue number</p>
-      <h1 id="queueNumber">-----</h1>
-    </div>
-    <div class="queue-Message">
-      <p>"Thank you!"</p>
-    </div>
-    <div class="queue-wait">
-      <i class="fa-solid fa-hourglass-half"></i>
-      <label>Please wait for your turn.</label>
-    </div>
-  </section>
+    <section id="queueDisplay">
+      <div class="queue-number">
+        <p>Your queue number</p>
+        <h1 id="queueNumber">-----</h1>
+      </div>
+      <div class="queue-Message">
+        <p>"Thank you!"</p>
+      </div>
+      <div class="queue-wait">
+        <i class="fa-solid fa-hourglass-half"></i>
+        <label>Please wait for your turn.</label>
+      </div>
+    </section>
 
-  <div class="queue-btn">
+    <div class="queue-actions">
+      <button type="button" id="printQueue">
+        <i class="fa-solid fa-print"></i>
+        PRINT QUEUE NUMBER
+      </button>
+    </div>
+
+    <div class="queue-btn">
       <button id="btn2">DONE</button>
-  </div>
-</main>
+    </div>
+  </main>
 
 
 </body>
