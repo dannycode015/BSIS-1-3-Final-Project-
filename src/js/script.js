@@ -103,4 +103,16 @@ $('#btn').click(function () {
     $('#queuePage').show();
 
 });
+
+$('#printQueue').on('click', function () {
+    const queueNumber = $('#queueNumber').text();
+
+    if (!queueNumber || queueNumber === '-----') {
+        alert("No queue number to print.");
+        return;
+    }
+
+    window.print();
+})
+
 });
