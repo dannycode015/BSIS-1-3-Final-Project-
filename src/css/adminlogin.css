@@ -100,3 +100,15 @@ input[type="password"]::-ms-reveal,
 input[type="password"]::-ms-clear {
   display: none;
 }
+
+.home-page {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.home-page a {
+  color: #00b4d8;
+  text-decoration: none;
+  font-weight: bold;
+}
