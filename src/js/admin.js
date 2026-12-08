@@ -355,7 +355,6 @@ function completeServingTicket(selectedCounter) {
     });
 
     if (!servingTicket) {
-        alert("No serving ticket in counter " + selectedCounter);
         return false;
     }
 
@@ -364,8 +363,6 @@ function completeServingTicket(selectedCounter) {
     servingTicket.status = "Completed";
 
     localStorage.setItem("queueRecords", JSON.stringify(records));
-
-    alert(queueNumber + " ay Completed na.");
 
     return true;
 }
