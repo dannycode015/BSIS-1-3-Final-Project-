@@ -546,22 +546,15 @@ button i {
 }
 
 @media print {
-
   @page {
-    size: 100mm;
-    margin: 5mm;
+    margin: 0;
   }
-
-  html,
-  body {
-    width: 100% !important;
+  html, body {
+    height: auto !important;
     min-height: 0 !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    background: white !important;
-    color: black !important;
-    overflow: visible !important;
   }
+}
+
 
   body * {
     visibility: hidden !important;
