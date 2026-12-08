@@ -545,25 +545,33 @@ button i {
 
 }
 
-  @media print {
+@media print {
+
   @page {
+    size: 58mm auto;
     margin: 0;
   }
 
   * {
     box-sizing: border-box !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
   }
 
   html,
   body {
-    width: 100% !important;
-    height: 100% !important;
+    width: 58mm !important;
+    min-width: 58mm !important;
+    height: auto !important;
+    min-height: 0 !important;
     margin: 0 !important;
     padding: 0 !important;
+
     background: white !important;
     color: black !important;
-    font-family: "Courier New", Courier, monospace !important;
-    overflow: hidden !important; 
+
+    font-family: Arial, Helvetica, sans-serif !important;
+    overflow: visible !important;
   }
 
   #userPage,
@@ -576,33 +584,48 @@ button i {
 
   #queuePage {
     display: flex !important;
-    justify-content: center !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
     align-items: center !important;
-    width: 100vw !important;
-    height: 100vh !important;
-    margin: 0 !important;
-    padding: 0 !important;
-  }
 
-  #queueDisplay {
-    position: static !important;
-    display: block !important;
-    width: 100% !important;
-    max-width: 58mm !important; 
+    width: 58mm !important;
+    min-width: 58mm !important;
+    height: auto !important;
     min-height: 0 !important;
 
     margin: 0 auto !important;
-    padding: 12px 8px !important;
+    padding: 0 !important;
+
+    background: white !important;
+  }
+
+  
+  #queueDisplay {
+    display: block !important;
+
+    width: 48mm !important;
+    min-width: 48mm !important;
+    max-width: 48mm !important;
+
+    height: auto !important;
+    min-height: 0 !important;
+
+    margin: 0 auto !important;
+    padding: 3mm 2mm !important;
 
     background: white !important;
     color: black !important;
-    border: 1.5px dashed black !important; 
+
+    border: none !important;
     border-radius: 0 !important;
     box-shadow: none !important;
 
     text-align: center !important;
+
     page-break-inside: avoid !important;
+    break-inside: avoid !important;
   }
+
 
   .queue-number {
     width: 100% !important;
@@ -610,65 +633,85 @@ button i {
   }
 
   .queue-number p {
-    margin: 0 0 4px 0 !important;
-    font-size: 11px !important;
+    margin: 0 0 2mm 0 !important;
+    padding: 0 !important;
+
+    font-size: 9pt !important;
     font-weight: bold !important;
     text-transform: uppercase !important;
+
     color: black !important;
   }
+
 
   .queue-number h1 {
+    display: block !important;
+
     width: 100% !important;
-    margin: 4px 0 !important;
-    padding: 8px 0 !important;
+    margin: 2mm 0 !important;
+    padding: 2mm 0 !important;
 
     font-family: Arial, Helvetica, sans-serif !important;
-    font-size: 38px !important;
+    font-size: 27pt !important;
     font-weight: 900 !important;
-    line-height: 1 !important;
+    line-height: 1.1 !important;
+
     letter-spacing: 1px !important;
+    text-align: center !important;
+
     color: black !important;
 
-    border-top: 1.5px dashed black !important;
-    border-bottom: 1.5px dashed black !important;
+    border-top: 1px dashed black !important;
+    border-bottom: 1px dashed black !important;
   }
-
   .queue-Message {
     width: 100% !important;
-    padding: 6px 0 !important;
-    color: black !important;
+
+    margin: 0 !important;
+    padding: 2mm 0 !important;
+
     text-align: center !important;
+    color: black !important;
   }
 
   .queue-Message p {
     margin: 0 !important;
-    font-size: 11px !important;
+
+    font-size: 9pt !important;
     font-weight: bold !important;
+
     color: black !important;
   }
-
   .queue-wait {
     display: flex !important;
+
     justify-content: center !important;
     align-items: center !important;
-    gap: 4px !important;
 
     width: 100% !important;
-    margin-top: 2px !important;
-    padding: 5px 3px !important;
+    gap: 1mm !important;
+
+    margin: 1mm 0 0 0 !important;
+    padding: 2mm 1mm !important;
 
     background: white !important;
     color: black !important;
-    border: 1px solid black !important;
-    border-radius: 3px !important;
 
-    font-size: 9px !important;
+    border: 1px solid black !important;
+    border-radius: 2px !important;
+
+    font-size: 7pt !important;
     font-weight: bold !important;
+    text-align: center !important;
   }
 
   .queue-wait i {
-    font-size: 10px !important;
+    font-size: 8pt !important;
     color: black !important;
   }
-}
 
+  .queue-wait label {
+    color: black !important;
+  }
+
+}
