@@ -545,9 +545,8 @@ button i {
 
 }
 
-@media print {
+  @media print {
   @page {
-    size: 58mm auto;
     margin: 0;
   }
 
@@ -557,14 +556,14 @@ button i {
 
   html,
   body {
-    width: 100% !important; 
-    height: auto !important;
-    min-height: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
     margin: 0 !important;
     padding: 0 !important;
     background: white !important;
     color: black !important;
     font-family: "Courier New", Courier, monospace !important;
+    overflow: hidden !important; 
   }
 
   #userPage,
@@ -577,11 +576,10 @@ button i {
 
   #queuePage {
     display: flex !important;
-    justify-content: center !important; 
-    align-items: flex-start !important;
-    width: 100% !important;
-    height: auto !important;
-    min-height: 0 !important;
+    justify-content: center !important;
+    align-items: center !important;
+    width: 100vw !important;
+    height: 100vh !important;
     margin: 0 !important;
     padding: 0 !important;
   }
@@ -594,11 +592,11 @@ button i {
     min-height: 0 !important;
 
     margin: 0 auto !important;
-    padding: 8px 4px !important;
+    padding: 12px 8px !important;
 
     background: white !important;
     color: black !important;
-    border: none !important;
+    border: 1.5px dashed black !important; 
     border-radius: 0 !important;
     box-shadow: none !important;
 
@@ -673,3 +671,4 @@ button i {
     color: black !important;
   }
 }
+
