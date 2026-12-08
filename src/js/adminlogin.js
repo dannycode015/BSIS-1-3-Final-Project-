@@ -12,7 +12,7 @@ $("#loginForm").on("submit", function (e) {
         message.css("color", "red");
     }
 
-    else if (email === "costalesdanny@gmail.com" && password === "passwordngani") {
+    else if (email === "adminmanagement@gmail.com" && password === "admin") {
        localStorage.setItem("isAdminLoggedIn", "true");
         window.location.href = "admin.html";
     }

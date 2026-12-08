@@ -1,118 +1,193 @@
 $(document).ready(function () {
-  function updateDateTime() {
-    const now = new Date();
 
-    const months = ["Jan", "feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-    let month = months[now.getMonth()];
-    let day = now.getDate();
-    let year = now.getFullYear();
-    let finalDate = `${month} ${day},${year}`;
+    function updateDateTime() {
+        const now = new Date();
 
-    let hours = now.getHours();
-    let minutes = now.getMinutes();
-    let seconds = now.getSeconds();
-    let ampm = hours >= 12 ? 'PM' : 'AM';
+        const options = {
+            month: "short",
+            day: "numeric",
+            year: "numeric"
+        };
 
-    hours = hours % 12;
-    hours = hours ? hours : 12;
+        $("#liveDate").text(
+            now.toLocaleDateString("en-US", options)
+        );
 
-    minutes = String(minutes).padStart(2, '0');
-    seconds = String(seconds).padStart(2, '0');
+        $("#liveTime").text(
+            now.toLocaleTimeString("en-US", {
+                hour: "numeric",
+                minute: "2-digit",
+                second: "2-digit",
+                hour12: true
+            })
+        );
+    }
 
-    let finalTime = `${hours}:${minutes}:${seconds} ${ampm}`;
-
-    $('#liveDate').text(finalDate)
-    $('#liveTime').text(finalTime);
-  }
-
-  updateDateTime();
-
-  setInterval(updateDateTime, 1000);
-  /*updateDigitalSeconds();*/
-
-});
-
-$(document).ready(function () {
-
-$('#userPage').show();
-  $('#queuePage').hide();
-
-  $("#btn2").on('click', function () {
+    updateDateTime();
+    setInterval(updateDateTime, 1000);
 
     $("#userPage").show();
     $("#queuePage").hide();
-  });
 
-  let selectedPrefix = "";
-let selectedService = "";
+    let selectedPrefix = "";
+    let selectedService = "";
 
-$('.serviceBox').click(function () {
 
-    $('.serviceBox').removeClass('active');
-    $(this).addClass('active');
 
-    selectedPrefix = $(this).data('prefix');
-    selectedService = $(this).find('label').text();
+    function getTodayDate() {
+        const now = new Date();
 
-});
+        const year = now.getFullYear();
+        const month = String(now.getMonth() + 1).padStart(2, "0");
+        const day = String(now.getDate()).padStart(2, "0");
 
-function generateQueueNumber(prefix) {
-
-    let records = JSON.parse(localStorage.getItem('queueRecords')) || [];
-
-    let serviceRecords = records.filter(function (record) {
-        return record.queueNumber.startsWith(prefix + "-");
-    });
-
-    let nextNumber = serviceRecords.length + 1;
-
-    return prefix + "-" + String(nextNumber).padStart(3, '0');
-}
-
-$('#btn').click(function () {
-
-    if (selectedPrefix === "") {
-        alert("Please select a service");
-        return;
+        return `${year}-${month}-${day}`;
     }
 
-    let finalQueueNumber = generateQueueNumber(selectedPrefix);
 
-    let queueRecords = JSON.parse(localStorage.getItem('queueRecords')) || [];
+    function getRecords() {
+        try {
+            const records = JSON.parse(
+                localStorage.getItem("queueRecords")
+            );
 
-    let currentTime = new Date().toLocaleTimeString([], {
-        hour: '2-digit',
-        minute: '2-digit',
-        second: '2-digit'
-    });
+            return Array.isArray(records) ? records : [];
 
-    queueRecords.push({
-        id: Date.now(),
-        queueNumber: finalQueueNumber,
-        service: selectedService.trim(),
-        time: currentTime,
-        status: "Waiting",
-        counter: "---"
-    });
-
-    localStorage.setItem('queueRecords', JSON.stringify(queueRecords));
-
-    $('#queueNumber').text(finalQueueNumber);
-
-    $('#userPage').hide();
-    $('#queuePage').show();
-
-});
-
-$('#printQueue').on('click', function () {
-    const queueNumber = $('#queueNumber').text();
-
-    if (!queueNumber || queueNumber === '-----') {
-        alert("No queue number to print.");
-        return;
+        } catch (error) {
+            console.error("Error reading queue records:", error);
+            return [];
+        }
     }
 
-    window.print();
-})
+
+    $(".serviceBox").on("click", function () {
+
+        $(".serviceBox").removeClass("active");
+
+        $(this).addClass("active");
+
+        selectedPrefix = String($(this).data("prefix"));
+
+        selectedService = $(this).find("label").text().trim();
+
+    });
+
+    function generateQueueNumber(prefix) {
+
+        const records = getRecords();
+        const today = getTodayDate();
+
+        const serviceRecords = records.filter(function (record) {
+
+            return record.date === today &&
+                record.queueNumber &&
+                record.queueNumber.startsWith(prefix + "-");
+
+        });
+
+        let highestNumber = 0;
+
+        serviceRecords.forEach(function (record) {
+
+            const number = parseInt(
+                record.queueNumber.split("-")[1],
+                10
+            );
+
+            if (!isNaN(number) && number > highestNumber) {
+                highestNumber = number;
+            }
+
+        });
+
+        const nextNumber = highestNumber + 1;
+
+        return prefix + "-" + String(nextNumber).padStart(3, "0");
+    }
+
+    $("#btn").on("click", function () {
+
+        if (!selectedPrefix || !selectedService) {
+            alert("Please select a service.");
+            return;
+        }
+
+        const queueRecords = getRecords();
+
+        const finalQueueNumber = generateQueueNumber(
+            selectedPrefix
+        );
+
+        const now = new Date();
+
+        const currentTime = now.toLocaleTimeString("en-US", {
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit",
+            hour12: true
+        });
+
+        const newRecord = {
+            id: Date.now(),
+            date: getTodayDate(),
+            queueNumber: finalQueueNumber,
+            service: selectedService,
+            time: currentTime,
+            status: "Waiting",
+            counter: "---"
+        };
+
+        queueRecords.push(newRecord);
+
+        try {
+
+            localStorage.setItem(
+                "queueRecords",
+                JSON.stringify(queueRecords)
+            );
+
+        } catch (error) {
+
+            console.error("Error saving queue:", error);
+
+            alert("Unable to save queue number. Please try again.");
+            return;
+
+        }
+
+        $("#queueNumber").text(finalQueueNumber);
+
+        $("#userPage").hide();
+        $("#queuePage").show();
+
+    });
+
+    $("#btn2").on("click", function () {
+
+        $("#userPage").show();
+        $("#queuePage").hide();
+
+        $(".serviceBox").removeClass("active");
+
+        selectedPrefix = "";
+        selectedService = "";
+
+        $("#queueNumber").text("-----");
+
+    });
+
+
+    $("#printQueue").on("click", function () {
+
+        const queueNumber = $("#queueNumber").text().trim();
+
+        if (!queueNumber || queueNumber === "-----") {
+            alert("No queue number to print.");
+            return;
+        }
+
+        window.print();
+
+    });
 
 });

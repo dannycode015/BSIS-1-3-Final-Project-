@@ -164,20 +164,88 @@ button {
   margin-top: 5px;
   font-size: 10px;
   font-weight: 900;
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-button:hover {
-  background-color: rgb(255, 36, 36);
+#close-btn:hover {
+  background-color: #d32f2f;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  transform: scale(1.03);
+}
+
+#close-btn:active {
+  background-color: #b71c1c;
+  transform: scale(0.96);
+}
+
+@media (max-width: 768px) {
+  #main-display {
+    width: 100%;
+    padding: 20px 0;
+  margin: 0;
+  }
+
+  .display-serving h1, .display-counter h1 {
+    font-size: 4em;
+  }
+
+  .waiting, .next {
+    width: 90%;
+  }
 }
 
 @media (max-width: 576px) {
+  body { 
+    margin: 10px;
+  }
+
+  #main-header {
+    gap: 10px;
+    align-items: center;
+  }
+
+  .display-icon {
+    font-size: 25px;
+  }
+
+  .display-header h1 {
+    font-size: 16px;
+  }
+
+  .display-header p {
+    font-size: 9px;
+  }
+
   #main-display {
+    padding: 20px 0;
+    width: 100%;
+    min-height: auto;
+  }
+
+  .display-box {
     flex-direction: column;
-    min-height: 100vh;
+  }
+
+  .display-serving h1, .display-counter h1 {
+    font-size: 3.5em;
+  }
+
+  .display-counter {
+    min-height: 130px;
+  }
+
+  .next-waiting {
+    flex-direction: column;
+  }
+
+  .display-next, .display-waiting {
+    min-height: 220px;
+    width: 100%;
+  }
+
+  .waiting, .next {
     width: 90%;
-    padding: 0;
-    margin: 0 auto;
-    grid-template-columns: 1fr;
-    gap: 5px;
+    min-height: 35px;
   }
 }

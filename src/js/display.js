@@ -1,71 +1,148 @@
 $(document).ready(function () {
+
+
   function updateDateTime() {
+
     const now = new Date();
 
-    const months = ["Jan", "feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-    let month = months[now.getMonth()];
-    let day = now.getDate();
-    let year = now.getFullYear();
-    let finalDate = `${month} ${day},${year}`;
+    $("#liveDate").text(
+      now.toLocaleDateString("en-US", {
+        month: "short",
+        day: "numeric",
+        year: "numeric"
+      })
+    );
 
-    let hours = now.getHours();
-    let minutes = now.getMinutes();
-    let seconds = now.getSeconds();
-    let ampm = hours >= 12 ? 'PM' : 'AM';
+    $("#liveTime").text(
+      now.toLocaleTimeString("en-US", {
+        hour: "numeric",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: true
+      })
+    );
 
-    hours = hours % 12;
-    hours = hours ? hours : 12;
-
-    minutes = String(minutes).padStart(2, '0');
-    seconds = String(seconds).padStart(2, '0');
-
-    let finalTime = `${hours}:${minutes}:${seconds} ${ampm}`;
-
-    $('#liveDate').text(finalDate)
-    $('#liveTime').text(finalTime);
   }
 
   updateDateTime();
 
   setInterval(updateDateTime, 1000);
 
-  $("#close-btn").on('click', function (e) {
-    e.preventDefault();
-    window.close();
 
-    window.location.href = "admin.html";
-  });
 
-  function updateDisplay() {
-    let records = JSON.parse(localStorage.getItem('queueRecords')) || [];
-    let servingList = records.filter(r => r.status === "Serving");
-    let latestServing = servingList[servingList.length - 1];
+  function getTodayDate() {
 
-    if (latestServing) {
-      $(".display-serving h1").text(latestServing.queueNumber);
-      $(".display-counter h1").text(latestServing.counter);
-    } else {
-      $(".display-serving h1").text("---");
-      $(".display-counter h1").text("---");
+    const now = new Date();
+
+    const year = now.getFullYear();
+    const month = String(now.getMonth() + 1).padStart(2, "0");
+    const day = String(now.getDate()).padStart(2, "0");
+
+    return `${year}-${month}-${day}`;
+
+  }
+
+
+  function getRecords() {
+
+    try {
+
+      const records = JSON.parse(
+        localStorage.getItem("queueRecords")
+      );
+
+      return Array.isArray(records) ? records : [];
+
+    } catch (error) {
+
+      console.error("Error reading records:", error);
+      return [];
+
     }
 
-    let waitingList = records.filter(r => r.status === "Waiting");
+  }
+
+function updateDisplay() {
+
+    const today = getTodayDate();
+    const records = getRecords();
+
+    const todayRecords = records.filter(function (record) {
+        return record.date === today;
+    });
+
+    const servingList = todayRecords.filter(function (record) {
+
+        return record.status === "Serving" &&
+            record.counter &&
+            record.counter !== "---";
+
+    });
+
+    const latestServing = servingList.length > 0
+        ? servingList[servingList.length - 1]
+        : null;
+
+    if (latestServing) {
+
+        $("#display-queueNum").text(latestServing.queueNumber);
+        $(".display-counter h1").text(latestServing.counter);
+
+    } else {
+
+        $("#display-queueNum").text("---");
+        $(".display-counter h1").text("---");
+
+    }
+
+  
+    const waitingList = todayRecords.filter(function (record) {
+        return record.status === "Waiting";
+    });
 
     $(".display-next .next").each(function (index) {
-      $(this).text(waitingList[index] ? waitingList[index].queueNumber : "---");
+        $(this).text(
+            waitingList[index]
+                ? waitingList[index].queueNumber
+                : "---"
+        );
     });
 
     $(".display-waiting .waiting").each(function (index) {
-      let nextIndex = index + 3;
-      $(this).text(waitingList[nextIndex] ? waitingList[nextIndex].queueNumber : "---");
+        const ticket = waitingList[index + 3];
+
+        $(this).text(
+            ticket ? ticket.queueNumber : "---"
+        );
     });
-  }
 
-  $(window).on('storage', function (e) {
-    if (e.originalEvent.key === 'queueRecords') {
-      updateDisplay();
-    } 
+}
+
+
+
+
+    $("#close-btn").on("click", function (e) {
+
+      e.preventDefault();
+
+      window.location.href = "admin.html";
+
+    });
+
+    $(window).on("storage", function (e) {
+
+      if (e.originalEvent &&
+        e.originalEvent.key === "queueRecords") {
+
+        updateDisplay();
+
+      }
+
+    });
+
+
+    updateDisplay();
+
+    setInterval(updateDisplay, 1000);
+
   });
-
-  updateDisplay();
-});

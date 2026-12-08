@@ -1,3 +1,4 @@
+
 * {
   padding: 0;
   margin: 0;
@@ -8,53 +9,22 @@
 body {
   color: white;
   background-color: #091540;
-}
-
-#main-admin {
-  display: flex;
-  justify-content: center;
-  flex-direction: column;
-  margin: 10px;
-  min-height: 100%;
-  margin-top: 0;
+  min-height: 100vh;
 }
 
 #main-header {
-  padding-left: 10px;
-  padding-top: 10px;
+  padding: 10px;
   width: 100%;
-  padding-bottom: 10px;
-  justify-content: space-between;
   display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
 .display-header {
   display: flex;
   flex-direction: row;
-  gap: 5px;
-}
-
-.view-display-monitor {
-  display: flex;
-  justify-content: center;
   align-items: center;
-  margin: 10px;
-}
-
-.view-display-monitor button {
-  color: white;
-  font-weight: 600;
-  letter-spacing: 1px;
-  font-size: 15px;
-  border: none;
-  background-color: #1b2cc1;
-  padding: 10px;
-  border-radius: 10px;
-}
-
-.view-display-monitor button:hover {
-  background-color: #1120a8;
-  cursor: pointer;
+  gap: 5px;
 }
 
 .display-icon {
@@ -73,25 +43,57 @@ body {
   color: #abd2fa;
 }
 
+.view-display-monitor {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 10px;
+}
+
+.view-display-monitor button {
+  color: white;
+  font-weight: 600;
+  letter-spacing: 1px;
+  font-size: 15px;
+  border: none;
+  background-color: #1b2cc1;
+  padding: 10px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.view-display-monitor button:hover {
+  background-color: #1120a8;
+}
+
+#main-admin {
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  margin: 10px;
+  margin-top: 0;
+  min-height: calc(100vh - 70px);
+}
+
 .admin-container {
   display: flex;
   flex-direction: row;
   width: 100%;
-  height: 100%;
-
+  min-height: calc(100vh - 80px);
+  gap: 10px;
 }
 
 #container-left {
   flex: 0.3;
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
 }
 
 .container-menu {
   display: flex;
   flex-direction: column;
   gap: 15px;
-  margin-bottom: 520px;
   margin-top: 20px;
   font-weight: 600;
 }
@@ -108,11 +110,15 @@ body {
   border: none;
   border-radius: 10px;
   font-weight: 600;
+  cursor: pointer;
 }
 
 .container-menu button:hover {
   background-color: #1b2cc1;
-  cursor: pointer;
+}
+
+#left-icon {
+  margin-right: 5px;
 }
 
 #logout-btn {
@@ -120,36 +126,40 @@ body {
   background-color: #091540;
   color: white;
   border: none;
-  margin-bottom: 0;
+  margin-bottom: 10px;
   align-items: center;
   padding: 5px;
   letter-spacing: 1px;
   font-weight: 600;
   font-size: 15px;
   border-radius: 10px;
+  cursor: pointer;
 }
 
 #logout-btn:hover {
   background-color: #1b2cc1;
-  cursor: pointer;
 }
 
+#btn-counter:active, #btn-record:active, #logout-btn:active, .view-display-monitor button:active {
+  background-color: #4658fa;
+  border-color: #00b4d8;
+  transform: scale(1.05);
+  box-shadow: 0 0 15px rgba(0, 180, 216, 0.4);
+}
 
 #logout-btn i {
   margin: 10px;
   font-size: 20px;
 }
 
-#left-icon {
-  margin-right: 5px;
-}
-
 #container-right {
   flex: 1.7;
-  max-height: 100vh;
+  min-width: 0;
+  min-height: 70vh;
 }
 
-.container-counter, .container-record {
+.container-counter,
+.container-record {
   display: flex;
   align-items: center;
   flex-direction: column;
@@ -160,16 +170,16 @@ body {
 }
 
 .cs-service-counter {
+  display: flex;
+  flex-direction: column;
   width: 100%;
-  height: 100%;
-  flex-direction: row;
+  min-height: 200px;
   background-color: #0d1e5a;
   border-radius: 10px;
 }
 
 .cs-service-counter h3 {
   margin: 20px;
-
 }
 
 .cs-counter {
@@ -177,11 +187,10 @@ body {
   justify-content: center;
   align-items: center;
   flex-direction: row;
-  height: 150px;
-  margin: 10px;
+  min-height: 150px;
+  margin: 15px 50px;
   border-radius: 10px;
   gap: 10px;
-  margin: 15px 50px;
 }
 
 .admin-cs-service {
@@ -192,7 +201,7 @@ body {
   flex-direction: column;
   gap: 10px;
   width: 100%;
-  height: 100%;
+  min-height: 150px;
   background-color: #1b2cc1;
   border-radius: 10px;
   font-size: 1em;
@@ -205,7 +214,7 @@ body {
   justify-content: center;
   flex-direction: column;
   width: 100%;
-  height: 100%;
+  min-height: 150px;
   background-color: #11266e;
   border-radius: 10px;
 }
@@ -216,7 +225,7 @@ body {
   justify-content: center;
   flex-direction: column;
   gap: 10px;
-  min-width: 100%;
+  width: 100%;
   min-height: 200px;
   background-color: #0d1e5a;
   border-radius: 10px;
@@ -230,15 +239,14 @@ body {
   flex-direction: column;
   background-color: #1b2cc1;
   border-radius: 10px;
-  padding: 10px;
+  padding: 2rem 10px;
   width: 100%;
   margin: 10px;
-  padding-top: 2rem;
-  padding-bottom: 2rem;
   border: none;
   color: white;
   font-size: 30px;
   font-weight: 600;
+  cursor: pointer;
 }
 
 #call-next p {
@@ -249,25 +257,22 @@ body {
 
 #call-next:hover {
   background-color: #1120a8;
-  cursor: pointer;
 }
-
 
 .update-cancel {
   display: flex;
-  align-items: center;
+  align-items: stretch;
   justify-content: center;
   flex-direction: row;
   gap: 30px;
   background-color: #0d1e5a;
   width: 100%;
   padding: 20px;
-  box-sizing: border-box;
 }
 
-.update-cancel>div {
+.update-cancel > button {
   flex: 1;
-  width: 100%;
+  min-width: 0;
 }
 
 #update-status {
@@ -279,6 +284,7 @@ body {
   font-size: 30px;
   font-weight: 600;
   width: 100%;
+  cursor: pointer;
 }
 
 #update-status:hover {
@@ -305,15 +311,20 @@ body {
   font-size: 30px;
   font-weight: 600;
   width: 100%;
+  cursor: pointer;
 }
 
 #cancel-ticket:hover {
-  background-color:#1120a8 ;
+  background-color: #1120a8;
 }
-
-
-
-
+#call-next:active,
+#update-status:active,
+#cancel-ticket:active {
+   background-color: #4658fa;
+  border-color: #00b4d8;
+  transform: scale(1.05);
+  box-shadow: 0 0 15px rgba(0, 180, 216, 0.4);
+}
 
 .record-header {
   display: flex;
@@ -322,7 +333,7 @@ body {
   flex-direction: column;
   gap: 10px;
   width: 100%;
-  height: 100%;
+  min-height: 100px;
   background-color: #0d1e5a;
   border-radius: 10px;
   padding: 1rem;
@@ -341,8 +352,9 @@ body {
 
 .record-table {
   width: 100%;
-  max-height: 100vh;
+  max-height: 70vh;
   overflow-y: auto;
+  overflow-x: auto;
   background-color: #0d1e5a;
   border-radius: 10px;
   padding: 0 1rem 1rem 1rem;
@@ -353,7 +365,8 @@ body {
   border-collapse: collapse;
 }
 
-.record-table th, .record-table td {
+.record-table th,
+.record-table td {
   padding: 10px;
   text-align: left;
   border-bottom: 1px solid #ddd;
@@ -391,9 +404,11 @@ body {
 }
 
 @media (max-width: 768px) {
+
   .admin-container {
     flex-direction: column;
   }
+
   #container-left {
     flex-direction: row;
     justify-content: space-between;
@@ -406,9 +421,13 @@ body {
     gap: 5px;
   }
 
+  #logout-btn {
+    margin: 10px 0;
+  }
+
   #container-right {
     width: 100%;
-    max-height: none;
+    min-height: auto;
   }
 
   .cs-counter {
@@ -419,13 +438,15 @@ body {
     gap: 10px;
   }
 
-  #update-status, #cancel-ticket {
+  #update-status,
+  #cancel-ticket {
     padding: 20px 10px;
     font-size: 18px;
   }
 }
 
 @media (max-width: 576px) {
+
   #main-header {
     flex-wrap: wrap;
     gap: 10px;
@@ -462,17 +483,19 @@ body {
   }
 
   #logout-btn {
-  font-size: 12px;
+    font-size: 12px;
   }
 
   #container-right {
     width: 100%;
-    max-height: none;
+    min-height: auto;
   }
 
-  .container-counter, .container-record {
+  .container-counter,
+  .container-record {
     margin: 5px;
     width: auto;
+    min-height: auto;
   }
 
   #counterSelect {
@@ -485,12 +508,13 @@ body {
     margin: 10px;
   }
 
-  .admin-cs-service, .admin-counter {
-   min-height: 120px;
+  .admin-cs-service,
+  .admin-counter {
+    min-height: 120px;
   }
 
   #call-next {
-font-size: 22px;
+    font-size: 22px;
   }
 
   .update-cancel {
@@ -498,7 +522,8 @@ font-size: 22px;
     padding: 5px;
   }
 
-  #update-status, #cancel-ticket {
+  #update-status,
+  #cancel-ticket {
     padding: 15px;
     font-size: 18px;
   }
@@ -510,4 +535,5 @@ font-size: 22px;
   .record-table table {
     min-width: 600px;
   }
+}
 
