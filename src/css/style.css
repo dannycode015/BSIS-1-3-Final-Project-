@@ -548,7 +548,7 @@ button i {
 @media print {
 
   @page {
-    size: 58mm auto;
+    size: auto;
     margin: 0;
   }
 
@@ -560,10 +560,11 @@ button i {
 
   html,
   body {
-    width: 58mm !important;
-    min-width: 58mm !important;
+    display: block !important;
+    width: 100% !important;
     height: auto !important;
     min-height: 0 !important;
+
     margin: 0 !important;
     padding: 0 !important;
 
@@ -583,25 +584,29 @@ button i {
   }
 
   #queuePage {
-    display: flex !important;
-    flex-direction: column !important;
-    justify-content: flex-start !important;
-    align-items: center !important;
+    display: block !important;
 
-    width: 58mm !important;
-    min-width: 58mm !important;
+    position: relative !important;
+
+    width: 100% !important;
     height: auto !important;
     min-height: 0 !important;
 
-    margin: 0 auto !important;
+    margin: 0 !important;
     padding: 0 !important;
 
     background: white !important;
+    text-align: center !important;
   }
 
-  
   #queueDisplay {
     display: block !important;
+
+    position: relative !important;
+    left: auto !important;
+    right: auto !important;
+    transform: none !important;
+    float: none !important;
 
     width: 48mm !important;
     min-width: 48mm !important;
@@ -610,7 +615,11 @@ button i {
     height: auto !important;
     min-height: 0 !important;
 
-    margin: 0 auto !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+
     padding: 3mm 2mm !important;
 
     background: white !important;
@@ -626,28 +635,26 @@ button i {
     break-inside: avoid !important;
   }
 
-
   .queue-number {
     width: 100% !important;
     text-align: center !important;
   }
 
   .queue-number p {
-    margin: 0 0 2mm 0 !important;
+    margin: 0 0 2mm !important;
     padding: 0 !important;
 
     font-size: 9pt !important;
     font-weight: bold !important;
     text-transform: uppercase !important;
-
     color: black !important;
   }
-
 
   .queue-number h1 {
     display: block !important;
 
     width: 100% !important;
+
     margin: 2mm 0 !important;
     padding: 2mm 0 !important;
 
@@ -664,9 +671,12 @@ button i {
     border-top: 1px dashed black !important;
     border-bottom: 1px dashed black !important;
   }
-  .queue-Message {
-    width: 100% !important;
 
+
+  .queue-Message {
+    display: block !important;
+
+    width: 100% !important;
     margin: 0 !important;
     padding: 2mm 0 !important;
 
@@ -679,9 +689,10 @@ button i {
 
     font-size: 9pt !important;
     font-weight: bold !important;
-
     color: black !important;
   }
+
+
   .queue-wait {
     display: flex !important;
 
@@ -691,7 +702,7 @@ button i {
     width: 100% !important;
     gap: 1mm !important;
 
-    margin: 1mm 0 0 0 !important;
+    margin: 1mm 0 0 !important;
     padding: 2mm 1mm !important;
 
     background: white !important;
