@@ -547,7 +547,7 @@ button i {
 
 @media print {
   @page {
-    size: 80mm auto; 
+    size: 58mm auto; 
     margin: 0;
   }
 
@@ -557,13 +557,14 @@ button i {
 
   html,
   body {
-    width: 100% !important;
+    width: 58mm !important;
     height: auto !important;
     min-height: 0 !important;
     margin: 0 !important;
     padding: 0 !important;
     background: white !important;
     color: black !important;
+    font-family: "Courier New", Courier, monospace !important; 
   }
 
   #userPage,
@@ -573,10 +574,10 @@ button i {
   #btn2 {
     display: none !important;
   }
-  
+
   #queuePage {
     display: block !important;
-    width: 100% !important;
+    width: 58mm !important;
     height: auto !important;
     min-height: 0 !important;
     margin: 0 !important;
@@ -586,12 +587,12 @@ button i {
   #queueDisplay {
     position: static !important;
     display: block !important;
-    width: 100% !important;
-    max-width: 80mm !important;
+    width: 58mm !important;
+    max-width: 58mm !important;
     min-height: 0 !important;
 
-    margin: 0 auto !important;
-    padding: 16px 10px !important;
+    margin: 0 !important;
+    padding: 8px 4px !important;
 
     background: white !important;
     color: black !important;
@@ -609,38 +610,40 @@ button i {
   }
 
   .queue-number p {
-    margin: 0 0 8px 0 !important;
-    font-size: 14px !important;
-    font-weight: 600 !important;
+    margin: 0 0 4px 0 !important;
+    font-size: 11px !important;
+    font-weight: bold !important;
+    text-transform: uppercase !important;
     color: black !important;
   }
 
   .queue-number h1 {
     width: 100% !important;
-    margin: 8px 0 !important;
-    padding: 14px 0 !important;
+    margin: 4px 0 !important;
+    padding: 8px 0 !important;
 
-    font-size: 48px !important;
-    font-weight: 800 !important;
-    line-height: 1.1 !important;
-    letter-spacing: 2px !important;
+    font-family: Arial, Helvetica, sans-serif !important;
+    font-size: 38px !important; 
+    font-weight: 900 !important;
+    line-height: 1 !important;
+    letter-spacing: 1px !important;
     color: black !important;
 
-    border-top: 2px dashed black !important;
-    border-bottom: 2px dashed black !important;
+    border-top: 1.5px dashed black !important;
+    border-bottom: 1.5px dashed black !important;
   }
 
   .queue-Message {
     width: 100% !important;
-    padding: 12px 0 !important;
+    padding: 6px 0 !important;
     color: black !important;
     text-align: center !important;
   }
 
   .queue-Message p {
     margin: 0 !important;
-    font-size: 15px !important;
-    font-weight: 600 !important;
+    font-size: 11px !important;
+    font-weight: bold !important;
     color: black !important;
   }
 
@@ -648,23 +651,23 @@ button i {
     display: flex !important;
     justify-content: center !important;
     align-items: center !important;
-    gap: 6px !important;
+    gap: 4px !important;
 
     width: 100% !important;
-    margin-top: 4px !important;
-    padding: 8px 6px !important;
+    margin-top: 2px !important;
+    padding: 5px 3px !important;
 
     background: white !important;
     color: black !important;
-    border: 1.5px solid black !important;
-    border-radius: 5px !important;
+    border: 1px solid black !important;
+    border-radius: 3px !important;
 
-    font-size: 12px !important;
-    font-weight: 600 !important;
+    font-size: 9px !important;
+    font-weight: bold !important;
   }
 
   .queue-wait i {
-    font-size: 14px !important;
+    font-size: 10px !important;
     color: black !important;
   }
 }
