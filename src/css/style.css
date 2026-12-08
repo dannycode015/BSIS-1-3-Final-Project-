@@ -547,7 +547,7 @@ button i {
 
 @media print {
   @page {
-    size: 58mm auto; 
+    size: 58mm auto;
     margin: 0;
   }
 
@@ -557,14 +557,14 @@ button i {
 
   html,
   body {
-    width: 58mm !important;
+    width: 100% !important; 
     height: auto !important;
     min-height: 0 !important;
     margin: 0 !important;
     padding: 0 !important;
     background: white !important;
     color: black !important;
-    font-family: "Courier New", Courier, monospace !important; 
+    font-family: "Courier New", Courier, monospace !important;
   }
 
   #userPage,
@@ -576,8 +576,10 @@ button i {
   }
 
   #queuePage {
-    display: block !important;
-    width: 58mm !important;
+    display: flex !important;
+    justify-content: center !important; 
+    align-items: flex-start !important;
+    width: 100% !important;
     height: auto !important;
     min-height: 0 !important;
     margin: 0 !important;
@@ -587,11 +589,11 @@ button i {
   #queueDisplay {
     position: static !important;
     display: block !important;
-    width: 58mm !important;
-    max-width: 58mm !important;
+    width: 100% !important;
+    max-width: 58mm !important; 
     min-height: 0 !important;
 
-    margin: 0 !important;
+    margin: 0 auto !important;
     padding: 8px 4px !important;
 
     background: white !important;
@@ -623,7 +625,7 @@ button i {
     padding: 8px 0 !important;
 
     font-family: Arial, Helvetica, sans-serif !important;
-    font-size: 38px !important; 
+    font-size: 38px !important;
     font-weight: 900 !important;
     line-height: 1 !important;
     letter-spacing: 1px !important;
