@@ -355,17 +355,14 @@ function completeServingTicket(selectedCounter) {
     });
 
     if (!servingTicket) {
-        alert("Walang Serving ticket sa Counter " + selectedCounter);
+        alert("No serving ticket in counter " + selectedCounter);
         return false;
     }
 
-    // Kunin ang queue number
     const queueNumber = servingTicket.queueNumber;
 
-    // Palitan ang status
     servingTicket.status = "Completed";
 
-    // I-save sa localStorage
     localStorage.setItem("queueRecords", JSON.stringify(records));
 
     alert(queueNumber + " ay Completed na.");
